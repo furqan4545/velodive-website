@@ -79,7 +79,7 @@ function Conversation() {
   const [msgs, setMsgs] = useState<Msg[]>(() => (reducedMotion() ? FINISHED : []))
   const [typing, setTyping] = useState(false)
   const [stage, setStage] = useState<ChatStage>(() => (reducedMotion() ? 'asking' : 'waiting'))
-  const [hear, setHear] = useState(false)
+  const [hear, setHear] = useState(true)
   const speaking = soundStore.use((s) => s.speaking)
   const { run, cancel } = useRunner()
   const played = useRef(false)

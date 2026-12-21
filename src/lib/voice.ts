@@ -23,9 +23,19 @@ export const LINES: Record<LineKey, string> = {
   hello: "Hi, I'm VeloDive. Hold the keys, tell me what you need, and I'll do it on your Mac.",
 }
 
-export const soundStore = createStore({ on: false, voice: 'female' as VoiceName, speaking: null as LineKey | null, level: 0 })
+export const soundStore = createStore({ on: true, voice: 'female' as VoiceName, speaking: null as LineKey | null, level: 0 })
 
 let ctx: AudioContext | null = null
+/** Browsers allow sound only after the visitor's first click, tap or key press: until then lines stay silent. */
+let unlocked = false
+if (typeof window !== 'undefined') {
+  const unlock = () => {
+    unlocked = true
+    ensure()
+    ;['pointerdown', 'keydown', 'touchend'].forEach((t) => window.removeEventListener(t, unlock, true))
+  }
+  ;['pointerdown', 'keydown', 'touchend'].forEach((t) => window.addEventListener(t, unlock, { capture: true, passive: true }))
+}
 let analyser: AnalyserNode | null = null
 let current: AudioBufferSourceNode | null = null
 const cache = new Map<string, Promise<AudioBuffer>>()
@@ -53,7 +63,7 @@ function load(key: LineKey, voice: VoiceName) {
 }
 
 export function preload(keys: LineKey[]) {
-  if (!ctx) return
+  if (!ctx || !unlocked) return
   const v = soundStore.get().voice
   keys.forEach((k) => void load(k, v).catch(() => {}))
 }
@@ -98,6 +108,7 @@ export function stop() {
 export async function say(key: LineKey, opts: { force?: boolean; voice?: VoiceName; signal?: AbortSignal } = {}) {
   const s = soundStore.get()
   if (!s.on && !opts.force) return
+  if (!unlocked) return
   const c = ensure()
   const voice = opts.voice ?? s.voice
   const my = ++seq

@@ -7,7 +7,9 @@ import { MacWindow } from '@/components/MacWindow'
 import { Mark } from '@/components/Mark'
 import { EASE_OUT, sleep, useInView, useReducedMotionPref } from '@/lib/motion'
 
-/* From VeloDive's README, "Why VeloDive" (as of 21 Dec 2026). The "Open issues" row is left out on purpose. */
+/* From VeloDive's README, "Why VeloDive" (as of 21 Dec 2026). The "Open issues" row is left out on purpose.
+   Download sizes: each project's latest GitHub release for Mac (22 Dec 2026); Freefall's background mode from
+   VeloDive's Freefall study (docs/FREEFALL-STUDY.md). */
 type Rival = 'freefall' | 'cua' | 'uitars' | 'agents' | 'soc' | 'oi' | 'macosuse'
 type Col = 'velodive' | Rival
 type Cell = { m?: 'yes' | 'no' | 'none'; t?: string; code?: boolean; status?: 'active' | 'archived' | 'quiet' }
@@ -30,10 +32,11 @@ const ACTIVE: Cell = { status: 'active', t: 'active' }
 const ROWS: { label: string; cells: Record<Col, Cell> }[] = [
   { label: 'Talk to it', cells: { velodive: Y('key or hands-free'), freefall: Y('key'), cua: N(), uitars: N(), agents: N(), soc: { m: 'yes', t: '--voice', code: true }, oi: N(), macosuse: N() } },
   { label: 'Talks back', cells: { velodive: Y('on by default'), freefall: Y('off by default'), cua: N(), uitars: N(), agents: N(), soc: N(), oi: N(), macosuse: N() } },
-  { label: 'Leaves your pointer alone', cells: { velodive: Y(), freefall: Y('Background mode'), cua: Y(), uitars: N('real cursor'), agents: D, soc: N('real cursor'), oi: N('real cursor'), macosuse: D } },
+  { label: 'Leaves your pointer alone', cells: { velodive: Y(), freefall: N('background actions often fail'), cua: Y(), uitars: N('real cursor'), agents: D, soc: N('real cursor'), oi: N('real cursor'), macosuse: D } },
   { label: 'Runs fully on your Mac', cells: { velodive: Y(), freefall: Y(), cua: D, uitars: D, agents: Y('Ollama'), soc: Y('Ollama'), oi: N('OpenAI'), macosuse: N('cloud (local planned)') } },
   { label: 'One native app', cells: { velodive: Y('Swift'), freefall: N('app + helper programs'), cua: N('toolkit for coders'), uitars: N('web-page app'), agents: N('Python'), soc: N('Python'), oi: N('Python'), macosuse: N('Python') } },
   { label: 'Macs it runs on', cells: { velodive: { t: '10.15+, Apple silicon and Intel' }, freefall: { t: '14+, Apple silicon only' }, cua: { t: '14+' }, uitars: D, agents: { t: '14+, Apple silicon (app)' }, soc: D, oi: D, macosuse: D } },
+  { label: 'Download size', cells: { velodive: { t: '63 MB' }, freefall: { t: '146 MB' }, cua: { t: '333 MB (Cua app)' }, uitars: { t: '98 MB' }, agents: { t: '191 MB' }, soc: { t: 'Python install' }, oi: { t: '28 MB (OpenAI only)' }, macosuse: { t: 'Python install' } } },
   { label: 'Status', cells: { velodive: ACTIVE, freefall: ACTIVE, cua: ACTIVE, uitars: { status: 'archived', t: 'archived' }, agents: ACTIVE, soc: { status: 'quiet', t: 'last push Oct 2026' }, oi: ACTIVE, macosuse: { status: 'archived', t: 'archived' } } },
 ]
 
@@ -200,7 +203,7 @@ export function Compare() {
             <span className="flex items-center gap-1.5"><Mk m="no" /> no</span>
             <span className="flex items-center gap-1.5"><Mk m="none" /> the project doesn’t say</span>
           </p>
-          <p>From each project’s README and GitHub page on 21 Dec 2026. Muse Glimmer, VeloDive’s default brain on your Mac, needs Apple silicon with 32 GB of memory.</p>
+          <p>From each project’s README and GitHub page on 21 Dec 2026, and its latest Mac download on 22 Dec 2026. Muse Glimmer, VeloDive’s default brain on your Mac, needs Apple silicon with 32 GB of memory.</p>
         </div>
       </MotionConfig>
     </Section>
