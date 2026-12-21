@@ -29,6 +29,9 @@ export function startAnalytics() {
       disable_session_recording: false,
       session_recording: {
         maskAllInputs: true, // whatever is typed into a field is never recorded
+        // The sky and the glass are drawn on canvases: record them, but only twice a second at low quality,
+        // so recording doesn't slow the page down for the visitor.
+        captureCanvas: { recordCanvas: true, canvasFps: 2, canvasQuality: '0.4' },
       },
       // One address for the page: "/#faq" counts as "/", with the section kept in its own property,
       // so page counts and heatmaps aren't split by in-page links.
