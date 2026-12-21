@@ -11,6 +11,7 @@ export function SafariApp({ active }: { active: boolean }) {
   return (
     <MacWindow
       active={active}
+      quiet={!active}
       aria-label="Safari"
       className="h-full w-full"
       toolbar={
@@ -59,9 +60,11 @@ export function SafariApp({ active }: { active: boolean }) {
           <motion.div key="start" className="absolute inset-0 bg-[#fbfbfd] px-8 pt-7" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             <p className="text-[15px] font-semibold text-ink">Favorites</p>
             <div className="mt-4 grid grid-cols-4 gap-5">
-              {[['YouTube', '#ff3b30'], ['GitHub', '#24292f'], ['Wikipedia', '#636366'], ['Maps', '#34c759'], ['News', '#ff2d55'], ['Weather', '#0a84ff'], ['Music', '#fa2d48'], ['Notes', '#ffcc00']].map(([n, c]) => (
+              {[['Videos', '#ff3b30'], ['Code', '#24292f'], ['Encyclopedia', '#636366'], ['Maps', '#34c759'], ['News', '#ff2d55'], ['Weather', '#0a84ff'], ['Music', '#fa2d48'], ['Notes', '#f5b800']].map(([n, c]) => (
                 <div key={n} className="flex flex-col items-center gap-1.5">
-                  <span className="grid size-14 place-items-center rounded-[14px] text-[20px] font-bold text-white shadow-[0_1px_2px_rgb(0_0_0/0.08)]" style={{ background: c }}>{n[0]}</span>
+                  <span className="grid size-14 place-items-center rounded-[14px] text-white shadow-[0_1px_2px_rgb(0_0_0/0.08)]" style={{ background: c }}>
+                    <FavGlyph name={n} />
+                  </span>
                   <span className="text-[11px] text-ink-2">{n}</span>
                 </div>
               ))}
@@ -79,7 +82,7 @@ export function MailApp({ active }: { active: boolean }) {
   const m = hero.use((st) => st.mail)
   const question = hero.use((st) => st.question)
   return (
-    <MacWindow active={active} aria-label="Mail" className="h-full w-full" bodyClassName="flex">
+    <MacWindow active={active} quiet={!active} aria-label="Mail" className="h-full w-full" bodyClassName="flex">
       <div className="hidden w-[132px] shrink-0 border-r border-[rgb(19_32_58/0.07)] bg-[#f6f7f9] px-3 pt-3 text-[12px] sm:block">
         <p className="mb-2 font-semibold text-ink-3">Favorites</p>
         <p className="flex justify-between rounded-md bg-[rgb(114_181_236/0.22)] px-2 py-1 font-medium text-ink">Inbox <span className="text-ink-2">2</span></p>
@@ -172,6 +175,7 @@ export function BoardApp({ active }: { active: boolean }) {
   return (
     <MacWindow
       active={active}
+      quiet={!active}
       aria-label="Whiteboard in a browser"
       className="h-full w-full"
       toolbar={
@@ -217,10 +221,10 @@ export function BoardApp({ active }: { active: boolean }) {
 
 const PDFS = ['Invoice March.pdf', 'W-2 2026.pdf', 'Receipts.pdf']
 
-export function DesktopIcons() {
+export function DesktopIcons({ compact = false }: { compact?: boolean }) {
   const f = hero.use((st) => st.files)
   return (
-    <div className="absolute right-0 top-2 flex w-[96px] flex-col items-center gap-3" aria-label="Desktop">
+    <div className={`absolute right-0 top-2 flex flex-col items-center gap-3 ${compact ? 'w-[80px]' : 'w-[96px]'}`} aria-label="Desktop">
       <AnimatePresence>
         {f.folder && (
           <motion.div
@@ -272,6 +276,23 @@ function FolderIcon() {
       <path d="M3 6a3 3 0 0 1 3-3h13l4 4h25a3 3 0 0 1 3 3v3H3z" fill="#5fa8ea" />
       <rect x="2" y="10" width="50" height="32" rx="4" fill="#7cbcf2" />
       <rect x="2" y="10" width="50" height="3" rx="1.5" fill="#a5d2f7" />
+    </svg>
+  )
+}
+
+/** Simple drawn marks for the start page's favorites (one stroke weight, no real logos). */
+function FavGlyph({ name }: { name: string }) {
+  const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden>
+      {name === 'Videos' && <path d="M9 7.5v9l7.5-4.5z" fill="currentColor" />}
+      {name === 'Code' && <path {...p} d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.2 6.5l-2.4 11" />}
+      {name === 'Encyclopedia' && <path {...p} d="M5 5.5h5a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H5zM19 5.5h-5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h5z" />}
+      {name === 'Maps' && <><path {...p} d="M12 20s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z" /><circle cx="12" cy="10" r="2.2" fill="currentColor" /></>}
+      {name === 'News' && <path {...p} d="M5 6h11v12H6a1 1 0 0 1-1-1zM16 9h3v8a1 1 0 0 1-2 0M8 9.5h5M8 12.5h5M8 15.5h3" />}
+      {name === 'Weather' && <><circle cx="12" cy="12" r="3.6" fill="currentColor" /><path {...p} d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M6 18l1.4-1.4M16.6 7.4 18 6" /></>}
+      {name === 'Music' && <><path {...p} d="M10 17V7l8-1.8v10" /><circle cx="8" cy="17" r="2.2" fill="currentColor" /><circle cx="16" cy="15.2" r="2.2" fill="currentColor" /></>}
+      {name === 'Notes' && <path {...p} d="M7 5.5h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1zM9 9.5h6M9 12.5h6M9 15.5h4" />}
     </svg>
   )
 }

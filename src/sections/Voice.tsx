@@ -258,7 +258,7 @@ export function Voice() {
             })}
           </ol>
           <p className="mt-8 text-[16px] leading-relaxed text-ink">
-            The voice is Caramel-2. It runs on your Mac with MLX, so it needs Apple silicon. Pick female or male, or turn spoken replies off.
+            The voice is Caramel-2. It’s made on your Mac and needs Apple silicon. Pick female or male, or turn spoken replies off.
           </p>
         </div>
       </div>

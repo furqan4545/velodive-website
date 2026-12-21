@@ -15,7 +15,7 @@ const LEFT: QA[] = [
   {
     value: 'macs',
     q: 'Which Macs can run it?',
-    a: 'Any Mac on macOS 10.15 or later, Intel or Apple silicon. The built-in local brain needs Apple silicon with 32 GB of memory or more.',
+    a: 'Any Mac on macOS 10.15 or later, Intel or Apple silicon. On Intel it shows its replies instead of speaking them, and the AI runs online or in Ollama (macOS 14 or later). Muse Glimmer, the brain on your Mac, needs Apple silicon with 32 GB of memory.',
   },
   {
     value: 'working',

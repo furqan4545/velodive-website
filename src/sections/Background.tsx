@@ -449,7 +449,7 @@ function Desktop() {
               type="button"
               onClick={() => setAutoplay((a) => !a)}
               className="press flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[14px] font-medium text-ink-2 hover:text-ink"
-              aria-label={autoplay ? 'Pause the demo' : 'Play the demo'}
+              aria-label={autoplay ? 'Pause the Notes demo' : 'Play the Notes demo'}
             >
               {autoplay ? (
                 <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><path d="M3 2v8M9 2v8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>

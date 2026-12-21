@@ -46,6 +46,7 @@ const fresh = () => ({
 let ctrl: AbortController | null = null
 let answer: ((yes: boolean) => void) | null = null
 let stageEl: HTMLElement | null = null
+/** The stage's own size in pixels; the hero switches it to a one-window layout on phones. */
 export const DESIGN = { w: 700, h: 470 }
 
 export function setStage(el: HTMLElement | null) {
@@ -118,7 +119,7 @@ export function answerQuestion(yes: boolean) {
 
 const SCRIPTS: Record<DemoId, (s: AbortSignal) => Promise<void>> = {
   async weather(signal) {
-    set({ front: 'safari' })
+    set({ front: 'safari', safari: fresh().safari })
     await point('safari-address', signal, 760)
     bar('working', 'Pressing the address bar', REQUESTS[0].words)
     set((s) => ({ cursor: { ...s.cursor, clicks: s.cursor.clicks + 1 }, safari: { ...s.safari, focused: true } }))
@@ -136,7 +137,7 @@ const SCRIPTS: Record<DemoId, (s: AbortSignal) => Promise<void>> = {
   },
 
   async reply(signal) {
-    set({ front: 'mail' })
+    set({ front: 'mail', mail: fresh().mail })
     bar('working', 'Pressing “Reply”', REQUESTS[1].words)
     await click('mail-reply', signal)
     set((s) => ({ mail: { ...s.mail, reply: true } }))
@@ -160,6 +161,7 @@ const SCRIPTS: Record<DemoId, (s: AbortSignal) => Promise<void>> = {
   },
 
   async files(signal) {
+    set({ files: fresh().files })
     bar('working', 'Fastest way: one Terminal command', COMMAND, true)
     await sleep(1300, signal)
     const yes = await ask({ text: 'Run this command?', detail: COMMAND, mono: true }, signal)
@@ -181,7 +183,7 @@ const SCRIPTS: Record<DemoId, (s: AbortSignal) => Promise<void>> = {
   },
 
   async apple(signal) {
-    set({ front: 'board' })
+    set({ front: 'board', board: fresh().board })
     bar('working', 'Drawing 4 strokes', REQUESTS[3].words)
     await point('board-canvas', signal, 700, 0.5, 0.3)
     const strokes = 4
@@ -213,16 +215,36 @@ export function moveCursorTo(x: number, y: number) {
   set((s) => ({ cursor: { ...s.cursor, x, y, visible: true } }))
 }
 
-export function stopDemo(spoken = true) {
+/** Stops whatever is running. A stop also ends the self-playing demo, unless `keepAutoplay` (the visitor only scrolled away). */
+export function stopDemo(spoken = true, { keepAutoplay = false }: { keepAutoplay?: boolean } = {}) {
   ctrl?.abort()
   ctrl = null
   answer = null
   stopVoice()
-  set((s) => ({ running: null, question: null, holding: false, cursor: { ...s.cursor, visible: false } }))
+  set((s) => ({ running: null, question: null, holding: false, autoplay: keepAutoplay && s.autoplay, cursor: { ...s.cursor, visible: false } }))
   if (spoken) {
     bar('stopped', 'Stopped', 'Nothing else will happen')
     void say('stopped')
     setTimeout(() => hero.get().phase === 'stopped' && bar('idle', ''), 1800)
+  } else {
+    bar('idle', '')
+  }
+}
+
+/** The visitor let go of Control without meaning to talk (another key, a right-click, the tab lost focus). */
+export function cancelListening() {
+  if (!hero.get().holding) return
+  set({ holding: false })
+  bar('idle', '')
+}
+
+/** Pause and Play for the self-playing demo. Play starts the four requests again from the one shown. */
+export function setAutoplay(on: boolean) {
+  if (!on) {
+    set({ autoplay: false })
+    if (hero.get().running) stopDemo(false)
+  } else {
+    set({ autoplay: true, played: [] })
   }
 }
 
@@ -243,7 +265,7 @@ export async function run(id: DemoId, opts: { listened?: boolean; auto?: boolean
   ctrl = c
   const { signal } = c
   const req = REQUESTS.find((r) => r.id === id)!
-  set({ running: id, selected: id, holding: false, question: null, autoplay: !!opts.auto, ...fresh() })
+  set({ running: id, selected: id, holding: false, question: null, autoplay: !!opts.auto })
   preload([ACKS[ack % ACKS.length], 'tokyo', 'send-maya', 'sent', 'taxes', 'apple', 'stopped'])
   try {
     if (!opts.listened) {
@@ -256,7 +278,11 @@ export async function run(id: DemoId, opts: { listened?: boolean; auto?: boolean
     bar('understanding', 'On it', `“${req.words}”`)
     await speak(line, signal, 1100)
     await SCRIPTS[id](signal)
-    set((s) => ({ running: null, played: s.played.includes(id) ? s.played : [...s.played, id] }))
+    set((s) => {
+      const played = s.played.includes(id) ? s.played : [...s.played, id]
+      // After the fourth request the cycle ends, and the button says Play again.
+      return { running: null, played, autoplay: s.autoplay && played.length < REQUESTS.length }
+    })
   } catch (e) {
     if ((e as Error).name !== 'AbortError') throw e
   } finally {

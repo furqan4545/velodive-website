@@ -23,8 +23,8 @@ const STAGES: Stage[] = [
     name: 'Understand',
     at: 3.0,
     seek: 3.2,
-    line: 'It works out what you meant from your words, its memory and the screen. Unclear? It asks. Clear? “On it.”',
-    stat: { value: '0.1 s', note: 'to “On it”' },
+    line: 'It works out what you meant from your words, its memory and the screen. Unclear? It asks. Clear? It says “On it” in 0.1 s.',
+    stat: { value: '13–20 s', note: 'to understand' },
   },
   {
     name: 'Act, check, repeat',
@@ -76,7 +76,7 @@ export function HowItRuns() {
       id="how"
       ground="snow"
       title="How a request runs"
-      lede="Four steps, every time. Pick one to see it on the real bar."
+      lede="Four steps for anything the AI handles. Pick one to see it on the real bar."
     >
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-14">
         <Desktop active={active}>
@@ -105,7 +105,7 @@ export function HowItRuns() {
             ))}
           </ol>
           <p className="mt-6 max-w-[34em] text-pretty pl-[64px] text-[15px] leading-relaxed text-ink-2 sm:pl-[68px]">
-            On an M5 Pro with Muse Glimmer 1.5, understanding takes <span className="whitespace-nowrap">13–20 s</span> and each AI step{' '}
+            Times on an M5 Pro with Muse Glimmer 1.5: understanding takes <span className="whitespace-nowrap">13–20 s</span> and each AI step{' '}
             <span className="whitespace-nowrap">20–40 s</span>. A smaller model is faster.
           </p>
           <p className="sr-only" aria-live="polite">{said}</p>

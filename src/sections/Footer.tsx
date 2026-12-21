@@ -17,12 +17,13 @@ const PROJECT: [string, string][] = [
   ['GitHub repo', GITHUB],
   ['README', `${GITHUB}#readme`],
   ['Using VeloDive guide', `${DOCS}/docs/USING.md`],
-  ['How it is built', `${DOCS}/docs/ARCHITECTURE.md`],
   ['MIT licence', `${DOCS}/LICENSE`],
 ]
 const CREDITS: [string, string, string][] = [
   ['transcribe.cpp', 'https://github.com/handy-computer/transcribe.cpp', 'hears you'],
   ['llama.cpp', 'https://github.com/ggml-org/llama.cpp', 'runs the brain'],
+  ['ggml', 'https://github.com/ggml-org/ggml', 'runs the speech models'],
+  ['sherpa-onnx', 'https://github.com/k2-fsa/sherpa-onnx', 'knows your voice'],
   ['Caramel-2', 'https://github.com/naklecha/caramel-2', 'the voice'],
   ['Freefall', 'https://github.com/walidboulanouar/freefall', 'showed the way'],
 ]
@@ -31,12 +32,9 @@ const CREDITS: [string, string, string][] = [
 const WORD = 'VeloDive'.split('')
 const SKY = [0x72, 0xb5, 0xec]
 const ICE = [0x94, 0xc2, 0xde]
-const DUSK = [0xbd, 0xb6, 0xd3]
 const mix = (a: number[], b: number[], t: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(' ')})`
-const colour = (i: number) => {
-  const t = i / (WORD.length - 1)
-  return t < 0.5 ? mix(SKY, ICE, t * 2) : mix(ICE, DUSK, (t - 0.5) * 2)
-}
+// One solid sky colour for the name; the sky-to-dusk gradient stays on the V mark.
+const colour = (_i: number) => mix(SKY, ICE, 0.15)
 const HELLO = LINES.hello.replace(/'/g, '’')
 
 /**

@@ -32,8 +32,8 @@ const ROWS: { label: string; cells: Record<Col, Cell> }[] = [
   { label: 'Talks back', cells: { velodive: Y('on by default'), freefall: Y('off by default'), cua: N(), uitars: N(), agents: N(), soc: N(), oi: N(), macosuse: N() } },
   { label: 'Leaves your pointer alone', cells: { velodive: Y(), freefall: Y('Background mode'), cua: Y(), uitars: N('real cursor'), agents: D, soc: N('real cursor'), oi: N('real cursor'), macosuse: D } },
   { label: 'Runs fully on your Mac', cells: { velodive: Y(), freefall: Y(), cua: D, uitars: D, agents: Y('Ollama'), soc: Y('Ollama'), oi: N('OpenAI'), macosuse: N('cloud (local planned)') } },
-  { label: 'One native app', cells: { velodive: Y('Swift'), freefall: N('Swift + Python + Rust'), cua: N('SDK'), uitars: N('Electron'), agents: N('Python'), soc: N('Python'), oi: N('Python'), macosuse: N('Python') } },
-  { label: 'Macs it runs on', cells: { velodive: { t: '10.15+, Apple silicon and Intel' }, freefall: { t: '14+, Apple silicon only' }, cua: { t: '14+ (driver)' }, uitars: D, agents: { t: '14+, Apple silicon (app)' }, soc: D, oi: D, macosuse: D } },
+  { label: 'One native app', cells: { velodive: Y('Swift'), freefall: N('app + helper programs'), cua: N('toolkit for coders'), uitars: N('web-page app'), agents: N('Python'), soc: N('Python'), oi: N('Python'), macosuse: N('Python') } },
+  { label: 'Macs it runs on', cells: { velodive: { t: '10.15+, Apple silicon and Intel' }, freefall: { t: '14+, Apple silicon only' }, cua: { t: '14+' }, uitars: D, agents: { t: '14+, Apple silicon (app)' }, soc: D, oi: D, macosuse: D } },
   { label: 'Status', cells: { velodive: ACTIVE, freefall: ACTIVE, cua: ACTIVE, uitars: { status: 'archived', t: 'archived' }, agents: ACTIVE, soc: { status: 'quiet', t: 'last push Oct 2026' }, oi: ACTIVE, macosuse: { status: 'archived', t: 'archived' } } },
 ]
 
@@ -88,7 +88,7 @@ export function Compare() {
       <MotionConfig reducedMotion="user">
         <div ref={frame}>
           <MacWindow
-            title={<><span className="sm:hidden">Agents</span><span className="hidden sm:inline">Open-source Mac agents</span></>}
+            title={<><span className="sm:hidden">Agents</span><span className="hidden sm:inline">Open-source computer agents</span></>}
             aria-label="VeloDive compared with seven open-source computer agents"
             toolbar={
               <div className="flex flex-col gap-1.5 px-3 py-2.5 sm:flex-row sm:items-center sm:gap-3">
@@ -116,7 +116,7 @@ export function Compare() {
           >
             <div className="px-2 pb-3 pt-2 sm:px-4 lg:px-5 lg:pb-4">
               <table className="w-full table-fixed border-separate border-spacing-0 text-left">
-                <caption className="sr-only">VeloDive compared with other open-source computer agents, from each project’s README on 21 Dec 2026</caption>
+                <caption className="sr-only">VeloDive compared with other open-source computer agents, from each project’s README and GitHub page on 21 Dec 2026</caption>
                 <thead>
                   <tr>
                     <th scope="col" className="w-[34%] pb-3 sm:w-[30%] lg:w-[15%]"><span className="sr-only">What it does</span></th>
@@ -198,9 +198,9 @@ export function Compare() {
           <p className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1" aria-hidden>
             <span className="flex items-center gap-1.5"><Mk m="yes" /> yes</span>
             <span className="flex items-center gap-1.5"><Mk m="no" /> no</span>
-            <span className="flex items-center gap-1.5"><Mk m="none" /> not in its README</span>
+            <span className="flex items-center gap-1.5"><Mk m="none" /> the project doesn’t say</span>
           </p>
-          <p>From each project’s README on 21 Dec 2026. VeloDive’s built-in brain needs Apple silicon with 32 GB of memory.</p>
+          <p>From each project’s README and GitHub page on 21 Dec 2026. Muse Glimmer, VeloDive’s default brain on your Mac, needs Apple silicon with 32 GB of memory.</p>
         </div>
       </MotionConfig>
     </Section>

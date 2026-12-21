@@ -8,7 +8,7 @@ import { VeloBar } from '@/components/VeloBar'
 import { Keycap } from '@/components/Keycap'
 import { GITHUB } from '@/components/MenuBar'
 import { SafariApp, MailApp, BoardApp, DesktopIcons } from '@/demo/apps'
-import { hero, run, startListening, stopDemo, answerQuestion, setStage, nextRequest, REQUESTS, DESIGN, type AppId } from '@/demo/hero'
+import { hero, run, startListening, cancelListening, setAutoplay, stopDemo, answerQuestion, setStage, nextRequest, REQUESTS, DESIGN, type AppId } from '@/demo/hero'
 import { useInView, reducedMotion } from '@/lib/motion'
 import { soundStore, enableSound } from '@/lib/voice'
 
@@ -18,18 +18,28 @@ const SLOTS: Record<AppId, { x: number; y: number; w: number; h: number }> = {
   mail: { x: 70, y: 8, w: 540, h: 360 },
   board: { x: 28, y: 92, w: 500, h: 350 },
 }
+/* On a phone the stage shows one window at a time, larger, beside the desktop files. */
+const COMPACT = { w: 470, h: 350 }
+const COMPACT_SLOT = { x: 0, y: 6, w: 384, h: 336 }
+const WIDE = { w: 700, h: 470 }
 const ORDER: AppId[] = ['board', 'mail', 'safari']
 
 function Stage() {
   const wrap = useRef<HTMLDivElement>(null)
   const inner = useRef<HTMLDivElement>(null)
   const [k, setK] = useState(1)
+  const [compact, setCompact] = useState(false)
   const front = hero.use((s) => s.front)
   const cursor = hero.use((s) => s.cursor)
 
   useLayoutEffect(() => {
     const el = wrap.current!
-    const ro = new ResizeObserver(() => setK(Math.min(1, el.clientWidth / DESIGN.w)))
+    const ro = new ResizeObserver(() => {
+      const small = el.clientWidth < 520
+      Object.assign(DESIGN, small ? COMPACT : WIDE)
+      setCompact(small)
+      setK(Math.min(1, el.clientWidth / DESIGN.w))
+    })
     ro.observe(el)
     setStage(inner.current)
     return () => {
@@ -45,14 +55,14 @@ function Stage() {
     <div ref={wrap} className="relative w-full" style={{ height: DESIGN.h * k }}>
       <div ref={inner} data-stage className="absolute left-0 top-0 origin-top-left" style={{ width: DESIGN.w, height: DESIGN.h, transform: `scale(${k})` }}>
         {order.map((id, z) => {
-          const slot = SLOTS[id]
+          const slot = compact ? COMPACT_SLOT : SLOTS[id]
           const isFront = id === front
           return (
             <motion.div
               key={id}
               className="absolute"
               style={{ left: slot.x, top: slot.y, width: slot.w, height: slot.h, zIndex: z + 1 }}
-              animate={{ scale: isFront ? 1 : 0.965, opacity: 1, y: isFront ? 0 : -4 }}
+              animate={{ scale: isFront ? 1 : 0.965, opacity: compact && !isFront ? 0 : 1, y: isFront ? 0 : -4 }}
               transition={{ type: 'spring', bounce: 0, duration: 0.5 }}
             >
               {id === 'safari' && <SafariApp active={isFront} />}
@@ -61,7 +71,7 @@ function Stage() {
             </motion.div>
           )
         })}
-        <DesktopIcons />
+        <DesktopIcons compact={compact} />
         <AiCursor {...cursor} />
       </div>
     </div>
@@ -82,8 +92,8 @@ function Requests() {
           <button
             type="button"
             className="press flex min-h-9 items-center gap-1.5 rounded-full px-2 text-[13px] font-medium text-ink-2 hover:text-ink"
-            onClick={() => (running && autoplay ? stopDemo(false) : hero.set({ autoplay: !autoplay }))}
-            aria-label={autoplay ? 'Pause the demo' : 'Play the demo'}
+            onClick={() => setAutoplay(!autoplay)}
+            aria-label={autoplay ? 'Pause the desktop demo' : 'Play the desktop demo'}
           >
             {autoplay ? (
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><path d="M3 2v8M9 2v8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
@@ -146,15 +156,29 @@ export function Hero() {
 
   // Leaving the hero stops a request that was playing by itself.
   useEffect(() => {
-    if (!inView && hero.get().running && hero.get().autoplay) stopDemo(false)
+    if (!inView && hero.get().running && hero.get().autoplay) stopDemo(false, { keepAutoplay: true })
   }, [inView])
 
   // Hold ⌃ control to talk (fn can't be seen by a web page), Esc twice to stop, Esc to say no.
   useEffect(() => {
     const typing = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(t.tagName))
+    // Control held alone for a moment means talk; Control with another key (copy, switch tabs) is left alone.
+    let hold: ReturnType<typeof setTimeout> | undefined
+    const clear = () => {
+      clearTimeout(hold)
+      hold = undefined
+      cancelListening()
+    }
     const down = (e: KeyboardEvent) => {
       if (typing(e.target)) return
-      if (e.key === 'Control' && !e.repeat && !e.altKey && !e.metaKey && !e.shiftKey && inView) startListening()
+      if (e.key !== 'Control' && (e.ctrlKey || hold)) clear()
+      if (e.key === 'Control' && !e.repeat && !e.altKey && !e.metaKey && !e.shiftKey && inView) {
+        clearTimeout(hold)
+        hold = setTimeout(() => {
+          hold = undefined
+          startListening()
+        }, 250)
+      }
       if (e.key === 'Escape') {
         const now = performance.now()
         if (hero.get().phase === 'asking') answerQuestion(false)
@@ -163,13 +187,27 @@ export function Hero() {
       }
     }
     const up = (e: KeyboardEvent) => {
-      if (e.key === 'Control' && hero.get().holding) void run(hero.get().selected, { listened: true })
+      if (e.key !== 'Control') return
+      if (hold) {
+        clearTimeout(hold)
+        hold = undefined
+        return
+      }
+      if (hero.get().holding) void run(hero.get().selected, { listened: true })
     }
+    const hidden = () => document.hidden && clear()
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
+    window.addEventListener('blur', clear)
+    window.addEventListener('contextmenu', clear)
+    document.addEventListener('visibilitychange', hidden)
     return () => {
+      clearTimeout(hold)
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
+      window.removeEventListener('blur', clear)
+      window.removeEventListener('contextmenu', clear)
+      document.removeEventListener('visibilitychange', hidden)
     }
   }, [inView])
 
@@ -198,7 +236,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: 'spring', bounce: 0, duration: 0.9, delay: 0.08 }}
           >
-            VeloDive is a free voice agent for macOS. Hold <Keycap k="fn" label="fn" down={holding} /> + <Keycap k="Control" down={holding} />, say what you want and let go. It sees your screen and clicks, types and scrolls for you.
+            VeloDive is a free voice agent for macOS. Hold <Keycap k="fn" label="fn" down={holding} /> + <Keycap k="Control" label="⌃ control" down={holding} />, say what you want and let go. It sees your screen and clicks, types and scrolls for you.
           </motion.p>
           <motion.div
             className="mt-7 flex flex-wrap items-center gap-3"

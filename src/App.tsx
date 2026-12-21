@@ -20,12 +20,13 @@ export default function App() {
     void load()
   }, [])
 
-  // A link to a section (#faq) opened before the rest arrived: jump there once it exists.
+  // The page under the hero arrives a moment late, so keep the scroll position ourselves on reload and Back.
   useEffect(() => {
-    if (!ready || !location.hash) return
-    const t = setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 400)
-    return () => clearTimeout(t)
-  }, [ready])
+    history.scrollRestoration = 'manual'
+    const save = () => sessionStorage.setItem('vd-scroll', String(Math.round(window.scrollY)))
+    window.addEventListener('pagehide', save)
+    return () => window.removeEventListener('pagehide', save)
+  }, [])
 
   if (import.meta.env.DEV && new URLSearchParams(location.search).has('s')) return (
       <Suspense fallback={null}>

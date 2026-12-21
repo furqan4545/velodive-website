@@ -21,8 +21,11 @@ const STEPS: Line[] = [
   { cmd: 'scripts/build.sh' },
   { note: '# 3. Open the app' },
   { cmd: 'open build/VeloDive.app' },
+  { note: '# 4. Optional: the brain on your Mac (19.2 GB)' },
+  { cmd: 'scripts/glimmer/build-llama.sh && scripts/glimmer/download.sh' },
 ]
-const COMMANDS = STEPS.flatMap((l) => (l.cmd ? [l.cmd] : [])).join('\n')
+// Step 1 opens Apple’s installer and returns at once, so the copy button skips it: run it first.
+const COMMANDS = ['git clone https://github.com/furqan4545/VeloDive && cd VeloDive', 'scripts/build.sh', 'open build/VeloDive.app'].join('\n')
 
 /* Each line takes "units": a note appears in one, a command types one letter per unit. */
 const UNITS = STEPS.map((l) => (l.cmd ? l.cmd.length : 1))
@@ -116,7 +119,7 @@ function Terminal({ onDone, narrow }: { onDone: () => void; narrow: boolean }) {
           })}
         </div>
         <div className="flex items-center justify-end gap-3 px-4 pb-4 pt-2 sm:justify-between sm:px-5">
-          <p className="hidden text-[13px] text-white/60 sm:block">Paste them into Terminal</p>
+          <p className="hidden text-[13px] text-white/60 sm:block">Copies steps 2 and 3. Run step 1 first.</p>
           <GlassActionButton
             size={narrow ? 'sm' : 'md'}
             material="tinted"
@@ -168,7 +171,7 @@ function view(mode: Mode, touch: boolean): { phase: HudPhase; title: string; sub
     case 'stop':
       return { phase: 'stopped', title: 'Stopped', sub: 'Esc twice, say “stop”, or press Stop' }
     default:
-      return { phase: 'idle', title: 'Try the keys here', sub: touch ? 'Tap a key to see what it does' : 'Hold ⌃ control, or press ⌃⌥K' }
+      return { phase: 'idle', title: 'Try the keys here', sub: touch ? 'Tap a key to see what it does' : 'Here, hold control, or press ⌃⌥K' }
   }
 }
 
@@ -437,7 +440,7 @@ export function GetIt() {
               </a>
             </GlassButton>
           </div>
-          <p className="mt-4 max-w-[30em] text-[14px] leading-relaxed text-ink-2">A Mac download is coming. Today you build it in about a minute.</p>
+          <p className="mt-4 max-w-[30em] text-[14px] leading-relaxed text-ink-2">A Mac download is coming. Building the app takes about a minute; the brain on your Mac is a separate 19.2 GB download.</p>
         </div>
         <Terminal narrow={narrow} onDone={() => setTyped(true)} />
       </div>

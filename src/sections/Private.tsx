@@ -20,7 +20,7 @@ const PROVIDERS = ['OpenAI', 'Claude', 'OpenRouter', 'DeepSeek'] as const
 type Provider = (typeof PROVIDERS)[number]
 
 function brainOf(mode: Mode, provider: Provider) {
-  if (mode === 'mac') return { name: 'Muse Glimmer 1.5', short: 'Glimmer 1.5', sub: '30B, sees pictures', where: 'On this Mac' }
+  if (mode === 'mac') return { name: 'Muse Glimmer 1.5', short: 'Glimmer 1.5', sub: 'Sees the screen', where: 'On this Mac' }
   if (mode === 'plan') return { name: 'ChatGPT', short: 'ChatGPT', sub: 'Your plan, no key', where: 'Online' }
   return { name: provider, short: provider, sub: 'Your own key', where: 'Online' }
 }
@@ -199,7 +199,7 @@ export function Private() {
   const playing = tour && !rm
 
   return (
-    <Section id="private" ground="snow" title="Your Mac. Your choice of brain." lede="The thinking stays on your Mac unless you pick an online brain.">
+    <Section id="private" ground="snow" title="Pick where the thinking happens" lede="The thinking stays on your Mac unless you pick an online brain.">
       <MotionConfig reducedMotion="user">
         <div ref={panel} className="sky-ground relative overflow-hidden rounded-(--radius-card) px-3 pb-5 pt-3 shadow-(--shadow-soft) sm:px-6 sm:pt-6 md:px-8 md:pb-7">
           <div className="relative z-40 flex justify-center">
@@ -218,9 +218,9 @@ export function Private() {
           <LayoutGroup id="private-brain">
             <div ref={box} className="relative mt-3 md:mt-5">
               {/* Online: the sky above the Mac. */}
-              <div ref={sky} className="relative mx-[3%] grid h-[128px] grid-cols-4 px-[10px] md:mx-[5%] md:h-[200px] md:px-[18px]">
-                <p className="absolute left-[10px] top-1 text-[13px] font-semibold text-ink md:left-[18px] md:top-2 md:text-[14px]">Online</p>
-                <div ref={dock} className="relative col-start-3 mt-1 flex h-[84px] w-[80px] items-start justify-center self-start justify-self-center md:mt-3 md:h-[150px] md:w-[164px] lg:w-[204px]">
+              <div ref={sky} className="relative mx-[3%] grid h-[136px] grid-cols-4 px-[10px] md:mx-[5%] md:h-[196px] md:px-[18px]">
+                <div ref={dock} className="relative col-start-3 mt-5 flex h-[84px] w-[80px] items-start justify-center self-start justify-self-center md:mt-8 md:h-[150px] md:w-[164px] lg:w-[204px]">
+                  <p className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[12px] font-semibold text-ink md:-top-7 md:text-[14px]">Online</p>
                   <AnimatePresence initial={false}>
                     {!online && (
                       <motion.div
@@ -370,7 +370,7 @@ export function Private() {
                   if (playing) { setTour(false); stopDots() } else { setMode('mac'); setTour(true) }
                 }}
                 className="press ml-1 flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[14px] font-medium text-ink-2 hover:text-ink"
-                aria-label={playing ? 'Pause the demo' : 'Play the demo'}
+                aria-label={playing ? 'Pause the brain demo' : 'Play the brain demo'}
               >
                 {playing ? (
                   <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><path d="M3 2v8M9 2v8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
@@ -497,8 +497,8 @@ function Port() {
 function Status({ mode, provider }: { mode: Mode; provider: Provider }) {
   const lines: Record<Mode, [ReactNode, ReactNode]> = {
     mac: [
-      <>Muse Glimmer 1.5, or a model you already have in Ollama, LM Studio or Jan, thinks on your Mac. Nothing crosses the edge.</>,
-      <>The built-in brain wants Apple silicon with 32 GB of memory.</>,
+      <>Muse Glimmer 1.5, or a model you already have in Ollama, LM Studio or Jan, thinks on your Mac. Nothing leaves your Mac.</>,
+      <>Muse Glimmer is a separate 19.2 GB download and wants Apple silicon with 32 GB of memory.</>,
     ],
     plan: [
       <>Your words and a picture of the screen go to ChatGPT, on the plan you already have. No key needed.</>,

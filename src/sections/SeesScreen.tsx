@@ -127,7 +127,7 @@ function Tag({ id, side = 'left' }: { id: Id; side?: 'left' | 'right' }) {
           aria-hidden
           className={`pointer-events-none absolute -top-[15px] ${open ? 'z-30' : 'z-20'} flex h-[19px] items-center whitespace-nowrap rounded-[6px] bg-deep px-1.5 font-mono text-[10.5px] font-semibold leading-none text-white shadow-[0_2px_6px_rgb(19_32_58/0.28)] ${side === 'right' ? 'right-1' : 'left-1'}`}
           initial={rm ? false : { opacity: 0, scale: 0.9, y: 3 }}
-          animate={{ opacity: 1, scale: 1, y: 0, transition: { ...SPRING_SNAPPY, delay: rm ? 0 : 0.05 + i * 0.045 } }}
+          animate={{ opacity: focus && !open && !rm ? 0 : 1, scale: 1, y: 0, transition: { ...SPRING_SNAPPY, delay: rm || focus ? 0 : 0.05 + i * 0.045 } }}
           exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}
           style={{ transformOrigin: side === 'right' ? 'bottom right' : 'bottom left' }}
         >
@@ -565,7 +565,7 @@ function MailDemo() {
               type="button"
               onClick={play}
               className="press flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[14px] font-medium text-ink-2 hover:text-ink"
-              aria-label={autoplay ? 'Pause the demo' : 'Play the demo'}
+              aria-label={autoplay ? 'Pause the Mail demo' : 'Play the Mail demo'}
             >
               {autoplay ? (
                 <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><path d="M3 2v8M9 2v8" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>

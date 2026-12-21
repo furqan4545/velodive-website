@@ -312,11 +312,11 @@ function RiskyDemo({ inView, rm }: { inView: boolean; rm: boolean }) {
         setDeadline(null)
         setPill({ phase: 'listening', title: 'Listening', sub: RISKY_REQUEST })
         await sleep(1300, signal)
-        setPill({ phase: 'working', title: 'Sorting the files by kind', sub: RISKY_REQUEST })
+        setPill({ phase: 'working', title: 'Opening the Trash', sub: RISKY_REQUEST })
         await sleep(1200, signal)
-        setPill({ phase: 'working', title: 'Selecting humanity_v1.mp4', sub: '1 step done' })
+        setPill({ phase: 'working', title: 'Finding 3 videos', sub: '1 step done' })
         await sleep(1100, signal)
-        setPill({ phase: 'working', title: 'Adding the other videos', sub: '2 steps done' })
+        setPill({ phase: 'working', title: 'Selecting the videos', sub: '2 steps done' })
         await sleep(1100, signal)
         if (risky) {
           setPill(QUESTION_PILL)
@@ -633,7 +633,7 @@ function StopRules() {
           ))}
         </ul>
       </div>
-      <p>In Terminal, fixed rules block admin commands and uploads. Deleting moves files to the Trash.</p>
+      <p>Its Terminal commands follow fixed rules: no admin rights, nothing sent off your Mac, and changes only inside your home folder. A delete can be for good, so it asks first while Ask Before Risky Actions is on.</p>
     </div>
   )
 }

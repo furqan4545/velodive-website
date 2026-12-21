@@ -79,11 +79,19 @@ export function enableSound(on = true) {
   if (!on) stop()
 }
 
-export function stop() {
+let seq = 0
+
+function halt() {
   try { current?.stop() } catch { /* already stopped */ }
   current = null
   cancelAnimationFrame(raf)
   soundStore.set({ speaking: null, level: 0 })
+}
+
+/** Stops the line playing now, and any line still loading. */
+export function stop() {
+  seq++
+  halt()
 }
 
 /** Plays a line when sound is on (or when `force`), resolving when it ends; silent otherwise. */
@@ -92,10 +100,16 @@ export async function say(key: LineKey, opts: { force?: boolean; voice?: VoiceNa
   if (!s.on && !opts.force) return
   const c = ensure()
   const voice = opts.voice ?? s.voice
+  const my = ++seq
   let buf: AudioBuffer
   try { buf = await load(key, voice) } catch { return }
-  if (opts.signal?.aborted) return
-  stop()
+  // A newer line or a stop came in while this one loaded: it no longer plays.
+  if (my !== seq || opts.signal?.aborted) return
+  if (c.state !== 'running') {
+    try { await c.resume() } catch { /* not allowed yet */ }
+    if ((c.state as AudioContextState) !== 'running') return
+  }
+  halt()
   const src = c.createBufferSource()
   src.buffer = buf
   src.connect(analyser!)
@@ -103,11 +117,18 @@ export async function say(key: LineKey, opts: { force?: boolean; voice?: VoiceNa
   soundStore.set({ speaking: key })
   meter()
   await new Promise<void>((resolve) => {
-    src.onended = () => {
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      clearTimeout(guard)
       if (current === src) { current = null; cancelAnimationFrame(raf); soundStore.set({ speaking: null, level: 0 }) }
       resolve()
     }
-    opts.signal?.addEventListener('abort', () => { try { src.stop() } catch { /* ok */ } }, { once: true })
+    // If the audio is interrupted (a call, a locked screen), onended may never come: finish anyway.
+    const guard = setTimeout(finish, buf.duration * 1000 + 400)
+    src.onended = finish
+    opts.signal?.addEventListener('abort', () => { try { src.stop() } catch { /* ok */ } finish() }, { once: true })
     src.start()
   })
 }

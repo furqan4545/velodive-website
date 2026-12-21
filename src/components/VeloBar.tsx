@@ -62,13 +62,13 @@ export function VeloBar({ className = '' }: { className?: string }) {
         </button>
 
         <div className="min-w-0 flex-1" aria-live="polite">
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={title}
               className="truncate text-[15px] font-semibold leading-tight text-ink"
               initial={{ opacity: 0, y: 6, filter: 'blur(2px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -6, filter: 'blur(2px)', transition: { duration: 0.12 } }}
+              exit={{ opacity: 0, y: -4, filter: 'blur(2px)', transition: { duration: 0.08 } }}
               transition={{ type: 'spring', bounce: 0, duration: 0.32 }}
             >
               {title}
@@ -78,7 +78,7 @@ export function VeloBar({ className = '' }: { className?: string }) {
         </div>
 
         {(s.phase === 'listening' || speaking) && <Waveform active={s.phase === 'listening'} bars={12} className="shrink-0" />}
-        {busy && !speaking && (
+        {busy && (
           <button type="button" onClick={() => stopDemo()} className="press grid size-9 shrink-0 place-items-center rounded-full bg-[rgb(19_32_58/0.07)] text-ink-2 transition-colors hover:bg-[rgb(19_32_58/0.12)]" aria-label="Stop">
             <span className="size-3 rounded-[3px] bg-current" />
           </button>
