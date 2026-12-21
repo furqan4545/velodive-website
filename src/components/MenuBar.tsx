@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { GlassButton } from '@/components/liquid-glass'
 import { MarkGlyph } from './Mark'
 import { hero } from '@/demo/hero'
+import { DMG } from '@/lib/release'
 
 export const GITHUB = 'https://github.com/furqan4545/VeloDive'
 const LINKS = [
@@ -104,7 +105,7 @@ export function MenuBar() {
             <WifiGlyph />
             <span className="num hidden text-[13px] font-medium text-ink/80 md:inline">{clock}</span>
             <GlassButton asChild size="md" material="tinted" className="bg-deep text-white">
-              <a href={GITHUB} target="_blank" rel="noopener">Get VeloDive</a>
+              <a href={DMG}>Download</a>
             </GlassButton>
             <button
               ref={toggle}

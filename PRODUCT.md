@@ -28,7 +28,7 @@ Talk key fn + ⌃ (hold), ⌃⌥K to type a command, ⌃⌥H hands-free, Esc Esc
 
 ## Capabilities and Constraints
 
-- Download: no packaged release exists yet. The site's main action links to the GitHub repo (github.com/furqan4545/VeloDive) and shows how to build it (user decision, 21 Dec 2026). A real download comes later.
+- Download: since 22 Dec 2026 the main action downloads the signed, notarized DMG from https://github.com/furqan4545/VeloDive/releases/latest/download/VeloDive.dmg (always the newest release). The version and size come from GitHub's release API (the appcast.json feed can't be read cross-site from a browser). Building from source stays as a developer option.
 - Facts on record (README): speech to text ~40 ms for a 5 s sentence on an M5 Pro; "On it" in 0.1 s; understanding 13–20 s; each AI step 20–40 s with Muse Glimmer 1.5; Parakeet Small 90 MB; Caramel-2 voice 2.4 GB; Muse Glimmer 19.2 GB; macOS 10.15+; Apple silicon (32 GB+ for the local brain) and Intel.
 - Online brains are optional: ChatGPT plan sign-in, OpenAI, Claude, OpenRouter or DeepSeek keys. Never the default.
 - No pricing: the app is free.

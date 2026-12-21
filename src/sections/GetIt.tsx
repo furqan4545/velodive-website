@@ -4,11 +4,11 @@ import { Section } from '@/components/Section'
 import { MacWindow } from '@/components/MacWindow'
 import { Keycap } from '@/components/Keycap'
 import { HudPill, type HudPhase } from '@/components/HudPill'
-import { GITHUB } from '@/components/MenuBar'
 import { GlassActionButton, GlassButton } from '@/components/liquid-glass'
 import { useInView, useReducedMotionPref, sleep } from '@/lib/motion'
 import { isTouch } from '@/lib/keys'
 import { say } from '@/lib/voice'
+import { DMG, useRelease } from '@/lib/release'
 
 /* ---------- The three steps, as the README writes them ---------- */
 
@@ -408,6 +408,7 @@ function useNarrow() {
 }
 
 export function GetIt() {
+  const rel = useRelease()
   const [typed, setTyped] = useState(false)
   const narrow = useNarrow()
   return (
@@ -415,7 +416,7 @@ export function GetIt() {
       id="get"
       ground="snow"
       title="Get VeloDive"
-      lede="Three steps in Terminal build it from GitHub. Then the setup window walks you through the rest."
+      lede="Download it, open it, and the setup window walks you through the rest. Or build it yourself from the code."
     >
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 rounded-(--radius-card) bg-white p-5 shadow-(--shadow-soft) ring-1 ring-line sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:p-10">
         <div className="min-w-0">
@@ -432,15 +433,21 @@ export function GetIt() {
             VeloDive for Mac
           </h3>
           <p className="mt-1.5 text-[17px] text-ink-2">Free and open source, MIT licence</p>
-          <p className="mt-3 text-[14px] font-medium text-ink-2">macOS 10.15 or later · Apple silicon and Intel</p>
-          <div className="mt-7">
-            <GlassButton asChild size={narrow ? 'md' : 'lg'} material="tinted" className="bg-deep text-white max-sm:w-full" icon={<GitHubGlyph />}>
-              <a href={GITHUB} target="_blank" rel="noopener">
-                Get VeloDive on GitHub
-              </a>
+          <p className="num mt-3 text-[14px] font-medium text-ink-2">
+            Version {rel.version} · {rel.sizeMB} MB · macOS 10.15 or later · Apple silicon and Intel
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <GlassButton asChild size={narrow ? 'md' : 'lg'} material="tinted" className="bg-deep text-white max-sm:w-full" icon={<DownloadGlyph />}>
+              <a href={DMG}>Download for Mac</a>
             </GlassButton>
+            <a href={rel.notes} target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium">
+              <span className="size-4 text-ink"><GitHubGlyph /></span>
+              Release notes
+            </a>
           </div>
-          <p className="mt-4 max-w-[30em] text-[14px] leading-relaxed text-ink-2">A Mac download is coming. Building the app takes about a minute; the brain on your Mac is a separate 19.2 GB download.</p>
+          <p className="mt-4 max-w-[30em] text-[14px] leading-relaxed text-ink-2">
+            Open the disk image and drag VeloDive to Applications. Signed and notarized by Apple. The brain on your Mac is a separate 19.2 GB download, or use your ChatGPT plan or a key.
+          </p>
         </div>
         <Terminal narrow={narrow} onDone={() => setTyped(true)} />
       </div>
@@ -453,6 +460,14 @@ function Glyph({ children }: { children: ReactNode }) {
   return (
     <svg viewBox="0 0 16 16" aria-hidden fill="currentColor">
       {children}
+    </svg>
+  )
+}
+
+function DownloadGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" />
     </svg>
   )
 }

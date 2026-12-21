@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { Mark } from '@/components/Mark'
 import { GITHUB } from '@/components/MenuBar'
+import { useRelease } from '@/lib/release'
 import { useReducedMotionPref } from '@/lib/motion'
 import { LINES, say, soundStore, stop } from '@/lib/voice'
 
@@ -219,6 +220,7 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function Footer() {
+  const rel = useRelease()
   return (
     <footer className="bg-snow pb-10 pt-20 sm:pt-24">
       <div className="wrap">
@@ -228,7 +230,7 @@ export function Footer() {
               <Mark className="h-7 w-auto" />
               <span className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink [font-stretch:110%]">VeloDive</span>
             </a>
-            <p className="mt-2 text-[14px] text-ink-2">Version 0.1.0 · macOS 10.15 or later</p>
+            <p className="mt-2 text-[14px] text-ink-2">Version {rel.version} · macOS 10.15 or later</p>
           </div>
           <Column title="Product">
             {PRODUCT.map(([label, href]) => (
