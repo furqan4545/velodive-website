@@ -6,7 +6,7 @@ export const DMG = 'https://github.com/furqan4545/VeloDive/releases/latest/downl
 export const RELEASES = 'https://github.com/furqan4545/VeloDive/releases/latest'
 
 // What the site shows before GitHub answers (or if it can't): the release that was live when the site was built.
-export const release = createStore({ version: '1.0.0', sizeMB: 63, notes: 'https://github.com/furqan4545/VeloDive/releases/tag/v1.0.0' })
+export const release = createStore({ version: '1.0.2', sizeMB: 63, notes: 'https://github.com/furqan4545/VeloDive/releases/tag/v1.0.2' })
 
 let asked = false
 
