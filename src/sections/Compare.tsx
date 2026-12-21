@@ -93,7 +93,7 @@ export function Compare() {
             toolbar={
               <div className="flex flex-col gap-1.5 px-3 py-2.5 sm:flex-row sm:items-center sm:gap-3">
                 <p id="compare-with" className="shrink-0 px-1 text-[13px] font-semibold text-ink-2">Compare with</p>
-                <div role="group" aria-labelledby="compare-with" className="-mx-3 flex gap-1.5 overflow-x-auto px-3 pb-0.5 [scrollbar-width:none] sm:mx-0 sm:px-0">
+                <div role="group" aria-labelledby="compare-with" className="-mx-3 -my-1.5 flex gap-1.5 overflow-x-auto px-3 py-1.5 [scrollbar-width:none] sm:mx-0 sm:px-1.5">
                   {RIVALS.map((r) => {
                     const on = r.id === sel
                     return (

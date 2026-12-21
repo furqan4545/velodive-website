@@ -335,7 +335,7 @@ function KeysStrip({ ready }: { ready: boolean }) {
   }
 
   return (
-    <div ref={ref} className="mt-5 grid gap-3 lg:mt-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:items-center lg:gap-4">
+    <div ref={ref} className="mt-5 grid grid-cols-1 gap-3 lg:mt-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:items-center lg:gap-4">
       <HudPill phase={v.phase} title={v.title} sub={v.sub} mono={v.mono} />
       <p className="sr-only" aria-live="polite">
         {live}

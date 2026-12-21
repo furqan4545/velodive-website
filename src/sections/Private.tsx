@@ -202,7 +202,7 @@ export function Private() {
     <Section id="private" ground="snow" title="Pick where the thinking happens" lede="The thinking stays on your Mac unless you pick an online brain.">
       <MotionConfig reducedMotion="user">
         <div ref={panel} className="sky-ground relative overflow-hidden rounded-(--radius-card) px-3 pb-5 pt-3 shadow-(--shadow-soft) sm:px-6 sm:pt-6 md:px-8 md:pb-7">
-          <div className="relative z-40 flex justify-center">
+          <div className="relative z-20 flex justify-center">
             <GlassTabs
               aria-label="Where VeloDive’s brain runs"
               size="lg"

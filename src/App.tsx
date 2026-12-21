@@ -37,7 +37,7 @@ export default function App() {
   return (
     <>
       <MenuBar />
-      <main id="main">
+      <main id="main" className="relative isolate">
         <Hero />
         {ready && (
           <Suspense fallback={<div className="min-h-[100svh]" aria-hidden />}>

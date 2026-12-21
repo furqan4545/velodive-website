@@ -165,7 +165,7 @@ function Conversation() {
           <Mark className="h-6 w-auto" />
           <span className="text-[15px] font-semibold text-ink">VeloDive</span>
         </div>
-        <Switch size="sm" label="Hear it" labelSide="left" checked={hear} onChange={onHear} />
+        <span className="[&_label]:py-[11px]"><Switch size="sm" label="Hear it" labelSide="left" checked={hear} onChange={onHear} /></span>
       </div>
 
       <ol className="flex min-h-[316px] flex-1 flex-col gap-3 px-4 py-5 sm:px-5" aria-label="A spoken request and VeloDive’s answer">
@@ -591,7 +591,7 @@ function SafetyWindow() {
 export function Asks() {
   return (
     <Section id="asks" ground="snow" title="A question, never a guess" lede="When your words could mean two things, it asks. Risky steps wait for your yes.">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-10">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-10">
         <div className="lg:col-start-1 lg:row-start-1">
           <Conversation />
         </div>

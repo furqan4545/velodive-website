@@ -88,10 +88,10 @@ function Requests() {
       <div className="mb-3 flex items-center justify-between gap-4">
         <p className="text-[14px] font-semibold text-ink">Try saying</p>
         <div className="flex items-center gap-4">
-          <Switch size="sm" label="Sound" checked={sound} onChange={(v) => enableSound(v)} />
+          <span className="[&_label]:py-[11px]"><Switch size="sm" label="Sound" checked={sound} onChange={(v) => enableSound(v)} /></span>
           <button
             type="button"
-            className="press flex min-h-9 items-center gap-1.5 rounded-full px-2 text-[13px] font-medium text-ink-2 hover:text-ink"
+            className="press flex min-h-11 items-center gap-1.5 rounded-full px-2 text-[13px] font-medium text-ink-2 hover:text-ink"
             onClick={() => setAutoplay(!autoplay)}
             aria-label={autoplay ? 'Pause the desktop demo' : 'Play the desktop demo'}
           >
@@ -104,7 +104,7 @@ function Requests() {
           </button>
         </div>
       </div>
-      <ul className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible">
+      <ul className="-m-1.5 flex snap-x gap-2 overflow-x-auto p-1.5 [scrollbar-width:none] lg:flex-col lg:overflow-visible">
         {REQUESTS.map((r) => {
           const on = selected === r.id
           return (
@@ -236,7 +236,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: 'spring', bounce: 0, duration: 0.9, delay: 0.08 }}
           >
-            VeloDive is a free voice agent for macOS. Hold <Keycap k="fn" label="fn" down={holding} /> + <Keycap k="Control" label="⌃ control" down={holding} />, say what you want and let go. It sees your screen and clicks, types and scrolls for you.
+            VeloDive is a free voice agent for macOS. Hold <span className="whitespace-nowrap"><Keycap k="fn" label="fn" down={holding} /> + <Keycap k="Control" label="⌃ control" down={holding} /></span>, say what you want and let go. It sees your screen and clicks, types and scrolls for you.
           </motion.p>
           <motion.div
             className="mt-7 flex flex-wrap items-center gap-3"

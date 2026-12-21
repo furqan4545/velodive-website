@@ -17,7 +17,7 @@ export function Sections() {
   useLayoutEffect(() => {
     const id = location.hash.slice(1)
     if (id) {
-      document.getElementById(id)?.scrollIntoView()
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
       return
     }
     // Only a reload or Back returns to the old place; a fresh visit starts at the top.

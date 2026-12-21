@@ -147,7 +147,7 @@ function DocWindow({ active }: { active: boolean }) {
 /** The visitor's own pointer, drawn as a plain macOS arrow. */
 function YouCursor({ x, y, label, clicks }: { x: MotionValue<number>; y: MotionValue<number>; label: string; clicks: number }) {
   return (
-    <motion.div className="pointer-events-none absolute left-0 top-0 z-50" style={{ x, y }} aria-hidden>
+    <motion.div className="pointer-events-none absolute left-0 top-0 z-30" style={{ x, y }} aria-hidden>
       <span key={clicks} className="absolute -left-4 -top-4 size-8 rounded-full border-2 border-ink/50" style={{ animation: clicks ? 'vd-ripple 480ms var(--ease-out) forwards' : 'none', opacity: 0 }} />
       <svg width="22" height="28" viewBox="0 0 22 28" className="relative -left-[2px] -top-[1px] drop-shadow-[0_1px_2px_rgb(0_0_0/0.35)]">
         <path d="M2 1.5 L2 21.5 L7.2 16.6 L11 25.2 L14.6 23.6 L10.9 15.3 L18 15.3 Z" fill="#111" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />

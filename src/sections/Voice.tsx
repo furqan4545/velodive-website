@@ -189,7 +189,7 @@ export function Voice() {
                 <Mark className="h-6 w-auto" />
                 <h3 className="text-[16px] font-semibold text-ink">VeloDive’s voice</h3>
               </div>
-              <GlassTabs aria-label="Voice" size="md" value={voice} onValueChange={pickVoice} options={VOICES} />
+              <GlassTabs aria-label="Voice" size="lg" value={voice} onValueChange={pickVoice} options={VOICES} />
             </div>
 
             <div className="mt-4 h-[104px] overflow-hidden rounded-[18px] bg-white/55 ring-1 ring-white/70 sm:h-[116px]">

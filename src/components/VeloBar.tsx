@@ -79,7 +79,7 @@ export function VeloBar({ className = '' }: { className?: string }) {
 
         {(s.phase === 'listening' || speaking) && <Waveform active={s.phase === 'listening'} bars={12} className="shrink-0" />}
         {busy && (
-          <button type="button" onClick={() => stopDemo()} className="press grid size-9 shrink-0 place-items-center rounded-full bg-[rgb(19_32_58/0.07)] text-ink-2 transition-colors hover:bg-[rgb(19_32_58/0.12)]" aria-label="Stop">
+          <button type="button" onClick={() => stopDemo()} className="press grid size-11 shrink-0 place-items-center rounded-full bg-[rgb(19_32_58/0.07)] text-ink-2 transition-colors hover:bg-[rgb(19_32_58/0.12)]" aria-label="Stop">
             <span className="size-3 rounded-[3px] bg-current" />
           </button>
         )}

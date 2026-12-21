@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { GlassButton } from '@/components/liquid-glass'
 import { MarkGlyph } from './Mark'
@@ -28,6 +28,9 @@ function useClock() {
 export function MenuBar() {
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const sheet = useRef<HTMLDivElement>(null)
+  const wasOpen = useRef(false)
   const clock = useClock()
   const phase = hero.use((s) => s.phase)
   const listening = phase === 'listening'
@@ -40,14 +43,25 @@ export function MenuBar() {
     return () => window.removeEventListener('scroll', on)
   }, [])
 
+  // While the phone menu is open, the page behind it can't be reached: focus stays in the menu.
   useEffect(() => {
-    if (!open) return
+    if (!open) {
+      if (wasOpen.current) toggle.current?.focus()
+      wasOpen.current = false
+      return
+    }
+    wasOpen.current = true
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', esc)
     document.documentElement.style.overflow = 'hidden'
+    const behind = [document.getElementById('main'), document.querySelector('footer'), document.querySelector<HTMLElement>('.skip-link')].filter(Boolean) as HTMLElement[]
+    behind.forEach((el) => (el.inert = true))
+    const t = setTimeout(() => sheet.current?.querySelector('a')?.focus(), 30)
     return () => {
+      clearTimeout(t)
       window.removeEventListener('keydown', esc)
       document.documentElement.style.overflow = ''
+      behind.forEach((el) => (el.inert = false))
     }
   }, [open])
 
@@ -66,7 +80,7 @@ export function MenuBar() {
           <ul className="hidden items-center lg:flex">
             {LINKS.map(([label, href]) => (
               <li key={href}>
-                <a href={href} className="press rounded-md px-2.5 py-1.5 text-[14px] font-medium text-ink/75 transition-colors hover:bg-[rgb(19_32_58/0.06)] hover:text-ink">
+                <a href={href} className="press rounded-md px-2.5 py-1.5 text-[14px] font-medium text-ink/85 transition-colors hover:bg-[rgb(19_32_58/0.06)] hover:text-ink">
                   {label}
                 </a>
               </li>
@@ -89,10 +103,11 @@ export function MenuBar() {
             </span>
             <WifiGlyph />
             <span className="num hidden text-[13px] font-medium text-ink/80 md:inline">{clock}</span>
-            <GlassButton asChild size="sm" material="tinted" className="bg-deep text-white">
+            <GlassButton asChild size="md" material="tinted" className="bg-deep text-white">
               <a href={GITHUB} target="_blank" rel="noopener">Get VeloDive</a>
             </GlassButton>
             <button
+              ref={toggle}
               type="button"
               className="press grid size-11 place-items-center rounded-xl text-ink lg:hidden"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -111,7 +126,11 @@ export function MenuBar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={sheet}
             id="menu-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             className="fixed inset-0 z-40 bg-snow/95 px-6 pt-[calc(var(--menubar)+24px)] backdrop-blur-xl lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

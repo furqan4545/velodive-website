@@ -218,6 +218,12 @@ html { scrollbar-color: rgb(19 32 58 / 0.28) transparent; }
     transition-duration: 0.01ms !important;
   }
 }
+@media (prefers-contrast: more) {
+  .menubar { background-color: #fbf9fb !important; backdrop-filter: none !important; box-shadow: 0 1px 0 rgb(19 32 58 / 0.4) !important; }
+  .lede, .muted { color: var(--color-ink) !important; }
+  [class*='text-ink/'] { color: var(--color-ink) !important; }
+  [class*='text-ink-2'], [class*='text-ink-3'] { color: #2b3950 !important; }
+}
 @media (prefers-reduced-transparency: reduce) {
   .menubar { background-color: #fbf9fb !important; backdrop-filter: none !important; }
 }

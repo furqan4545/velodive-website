@@ -18,7 +18,7 @@ export function HudPill({ phase, title, sub, mono, speaking, actions, className 
   const dot =
     phase === 'listening' ? 'bg-deep' : phase === 'done' ? 'bg-go' : phase === 'asking' ? 'bg-[#ff9f0a]' : phase === 'stopped' || phase === 'ignored' ? 'bg-ink-3' : 'bg-[#86a9dc] bg-[linear-gradient(145deg,#72b5ec,#9a93c4)]'
   return (
-    <div className={`rounded-[26px] bg-white/80 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset,0_0_0_1px_rgb(19_32_58/0.08),0_14px_36px_-10px_rgb(19_32_58/0.28)] ${className}`}>
+    <div className={`w-full min-w-0 rounded-[26px] bg-white/80 shadow-[0_1px_0_rgb(255_255_255/0.8)_inset,0_0_0_1px_rgb(19_32_58/0.08),0_14px_36px_-10px_rgb(19_32_58/0.28)] ${className}`}>
       <div className="flex min-h-[60px] items-center gap-3 py-2 pl-2 pr-4">
         <span className={`grid size-11 shrink-0 place-items-center rounded-full text-white ${dot}`} aria-hidden>
           {phase === 'done' ? (

@@ -221,7 +221,7 @@ function MailWindow({ m, onPick }: { m: MailState; onPick: (id: Id) => void }) {
         </div>
       }
     >
-      <div className="hidden w-[38%] max-w-[210px] shrink-0 border-r border-[rgb(19_32_58/0.07)] bg-[#fafbfc] pt-1 text-[12px] @md:block">
+      <div className="w-[36%] max-w-[210px] shrink-0 border-r border-[rgb(19_32_58/0.07)] bg-[#fafbfc] pt-1 text-[12px] @md:block">
         {(['maya', 'rent'] as const).map((r) => (
           <div key={r} className="px-1.5 py-1">
             <Control
