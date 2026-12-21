@@ -4,6 +4,7 @@ import { GlassButton } from '@/components/liquid-glass'
 import { MarkGlyph } from './Mark'
 import { hero } from '@/demo/hero'
 import { DMG } from '@/lib/release'
+import { track } from '@/lib/analytics'
 
 export const GITHUB = 'https://github.com/furqan4545/VeloDive'
 const LINKS = [
@@ -105,7 +106,7 @@ export function MenuBar() {
             <WifiGlyph />
             <span className="num hidden text-[13px] font-medium text-ink/80 md:inline">{clock}</span>
             <GlassButton asChild size="md" material="tinted" className="bg-deep text-white">
-              <a href={DMG}>Download</a>
+              <a href={DMG} onClick={() => track('download_clicked', { where: 'menu bar' })}>Download</a>
             </GlassButton>
             <button
               ref={toggle}

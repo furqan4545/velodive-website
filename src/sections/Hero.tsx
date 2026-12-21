@@ -7,6 +7,7 @@ import { AiCursor } from '@/components/AiCursor'
 import { VeloBar } from '@/components/VeloBar'
 import { Keycap } from '@/components/Keycap'
 import { DMG, useRelease } from '@/lib/release'
+import { track } from '@/lib/analytics'
 import { SafariApp, MailApp, BoardApp, DesktopIcons } from '@/demo/apps'
 import { hero, run, startListening, cancelListening, setAutoplay, stopDemo, answerQuestion, setStage, nextRequest, REQUESTS, DESIGN, type AppId } from '@/demo/hero'
 import { useInView, reducedMotion } from '@/lib/motion'
@@ -246,7 +247,7 @@ export function Hero() {
             transition={{ type: 'spring', bounce: 0, duration: 0.9, delay: 0.16 }}
           >
             <GlassButton asChild size="lg" material="tinted" className="bg-deep text-white" icon={<DownloadGlyph />}>
-              <a href={DMG}>Download for Mac</a>
+              <a href={DMG} onClick={() => track('download_clicked', { where: 'hero', version: rel.version })}>Download for Mac</a>
             </GlassButton>
             <GlassButton asChild size="lg">
               <a href="#how">See how it works</a>

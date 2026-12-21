@@ -9,6 +9,7 @@ import { useInView, useReducedMotionPref, sleep } from '@/lib/motion'
 import { isTouch } from '@/lib/keys'
 import { say } from '@/lib/voice'
 import { DMG, useRelease } from '@/lib/release'
+import { track } from '@/lib/analytics'
 
 /* ---------- The three steps, as the README writes them ---------- */
 
@@ -438,7 +439,7 @@ export function GetIt() {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
             <GlassButton asChild size={narrow ? 'md' : 'lg'} material="tinted" className="bg-deep text-white max-sm:w-full" icon={<DownloadGlyph />}>
-              <a href={DMG}>Download for Mac</a>
+              <a href={DMG} onClick={() => track('download_clicked', { where: 'get section', version: rel.version })}>Download for Mac</a>
             </GlassButton>
             <a href={rel.notes} target="_blank" rel="noopener" className="link inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium">
               <span className="size-4 text-ink"><GitHubGlyph /></span>

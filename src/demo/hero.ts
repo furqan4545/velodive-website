@@ -1,6 +1,7 @@
 import { createStore } from '@/lib/store'
 import { sleep, reducedMotion } from '@/lib/motion'
 import { say, preload, stop as stopVoice, type LineKey } from '@/lib/voice'
+import { track } from '@/lib/analytics'
 
 export type DemoId = 'weather' | 'reply' | 'files' | 'apple'
 export type AppId = 'safari' | 'mail' | 'board'
@@ -114,6 +115,7 @@ async function ask(q: Question, signal: AbortSignal, line?: LineKey) {
 }
 
 export function answerQuestion(yes: boolean) {
+  if (answer) track('demo_answer', { answer: yes ? 'confirm' : 'cancel', request: hero.get().running })
   answer?.(yes)
 }
 
@@ -223,6 +225,7 @@ export function stopDemo(spoken = true, { keepAutoplay = false }: { keepAutoplay
   stopVoice()
   set((s) => ({ running: null, question: null, holding: false, autoplay: keepAutoplay && s.autoplay, cursor: { ...s.cursor, visible: false } }))
   if (spoken) {
+    track('demo_stopped')
     bar('stopped', 'Stopped', 'Nothing else will happen')
     void say('stopped')
     setTimeout(() => hero.get().phase === 'stopped' && bar('idle', ''), 1800)
@@ -265,6 +268,7 @@ export async function run(id: DemoId, opts: { listened?: boolean; auto?: boolean
   ctrl = c
   const { signal } = c
   const req = REQUESTS.find((r) => r.id === id)!
+  if (!opts.auto) track('demo_request', { request: id, how: opts.listened ? 'hold to talk' : 'picked' })
   set({ running: id, selected: id, holding: false, question: null, autoplay: !!opts.auto })
   preload([ACKS[ack % ACKS.length], 'tokyo', 'send-maya', 'sent', 'taxes', 'apple', 'stopped'])
   try {

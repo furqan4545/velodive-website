@@ -1,4 +1,5 @@
 import { createStore } from './store'
+import { track } from './analytics'
 
 /** VeloDive's real Caramel-2 voice, pre-recorded from the app's own voice server. */
 export type VoiceName = 'female' | 'male'
@@ -84,6 +85,7 @@ function meter() {
 
 /** Turns sound on from a click (browsers only allow audio after a gesture). */
 export function enableSound(on = true) {
+  track('sound_toggled', { on })
   if (on) ensure()
   soundStore.set({ on })
   if (!on) stop()
@@ -112,6 +114,7 @@ export async function say(key: LineKey, opts: { force?: boolean; voice?: VoiceNa
   const c = ensure()
   const voice = opts.voice ?? s.voice
   const my = ++seq
+  if (opts.force) track('voice_line_played', { line: key, voice })
   let buf: AudioBuffer
   try { buf = await load(key, voice) } catch { return }
   // A newer line or a stop came in while this one loaded: it no longer plays.
