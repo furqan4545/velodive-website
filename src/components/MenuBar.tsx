@@ -5,6 +5,7 @@ import { MarkGlyph } from './Mark'
 import { hero } from '@/demo/hero'
 import { DMG } from '@/lib/release'
 import { track } from '@/lib/analytics'
+import { StarButton } from './StarButton'
 
 export const GITHUB = 'https://github.com/furqan4545/VeloDive'
 const LINKS = [
@@ -105,6 +106,7 @@ export function MenuBar() {
             </span>
             <WifiGlyph />
             <span className="num hidden text-[13px] font-medium text-ink/80 md:inline">{clock}</span>
+            <span className="hidden sm:inline-flex"><StarButton where="menu bar" size="md" iconOnly /></span>
             <GlassButton asChild size="md" material="tinted" className="bg-deep text-white">
               <a href={DMG} onClick={() => track('download_clicked', { where: 'menu bar' })}>Download</a>
             </GlassButton>

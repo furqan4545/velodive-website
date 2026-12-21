@@ -269,10 +269,7 @@ export function Footer() {
         <Wordmark />
 
         <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-ink-2 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1.5">
-            <p>© 2026 VeloDive · MIT licence · Mac and macOS are trademarks of Apple Inc.</p>
-            <p className="max-w-[46em]">This website counts visits and records sessions with PostHog to see what works. Anything you type is hidden from the recordings.</p>
-          </div>
+          <p>© 2026 VeloDive · MIT licence · Mac and macOS are trademarks of Apple Inc.</p>
           <a href="#top" className={`${HIT} self-start text-[13px] text-ink-2 hover:text-ink hover:decoration-[rgb(19_32_58/0.45)] sm:self-auto`}>
             Back to the top
             <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className="shrink-0">

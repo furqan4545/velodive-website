@@ -117,7 +117,11 @@ function SizeCell({ mb, share, ours, shown }: { mb: number; share: number; ours:
     <div className="min-w-0 flex-1">
       <p className={`num font-display text-[22px] font-semibold leading-none tracking-[-0.02em] ${ours ? 'text-ink' : 'text-ink-2'}`}>
         {mb} MB
-        {ours && <span className="ml-2 align-middle font-sans text-[13px] font-semibold tracking-normal text-deep-2">less than half</span>}
+        {ours && share < 0.5 && (
+          <span className="ml-2 align-middle font-sans text-[13px] font-semibold tracking-normal text-deep-2">
+            {share < 0.1 ? 'less than a tenth' : share < 0.25 ? 'less than a quarter' : 'less than half'}
+          </span>
+        )}
       </p>
       <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-[rgb(19_32_58/0.06)]">
         <motion.div

@@ -6,6 +6,7 @@ import { SkyCanvas } from '@/components/SkyCanvas'
 import { AiCursor } from '@/components/AiCursor'
 import { VeloBar } from '@/components/VeloBar'
 import { Keycap } from '@/components/Keycap'
+import { StarButton } from '@/components/StarButton'
 import { DMG, useRelease } from '@/lib/release'
 import { track } from '@/lib/analytics'
 import { SafariApp, MailApp, BoardApp, DesktopIcons } from '@/demo/apps'
@@ -249,9 +250,8 @@ export function Hero() {
             <GlassButton asChild size="lg" material="tinted" className="bg-deep text-white" icon={<DownloadGlyph />}>
               <a href={DMG} onClick={() => track('download_clicked', { where: 'hero', version: rel.version })}>Download for Mac</a>
             </GlassButton>
-            <GlassButton asChild size="lg">
-              <a href="#how">See how it works</a>
-            </GlassButton>
+            <StarButton where="hero" />
+            <a href="#how" className="link inline-flex min-h-11 items-center px-1 text-[15px] font-medium">See how it works</a>
           </motion.div>
           <p className="mt-5 text-[14px] font-medium text-ink/80">
             Free and open source · Version {rel.version} · macOS 10.15 or later · Apple silicon and Intel
