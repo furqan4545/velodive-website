@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-21T16:16:26.191Z",
+        "reason": "design decision (Claude, not user-confirmed): Mona Sans is the deliberate display face, used on its width axis (112%) for headings only; it is not on impeccable's own default-font list and is recorded in DESIGN.md"
+      }
+    ]
+  }
+}
