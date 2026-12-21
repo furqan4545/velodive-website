@@ -20,6 +20,7 @@ const LEFT: QA[] = [
       </>
     ),
   },
+  { value: 'skydive', q: 'How is it different from OpenAI Skydive?', a: 'It’s free, it’s open source, and you can run local models in it. The more capable your model, the more capable VeloDive is.' },
   { value: 'install', q: 'How do I install it?', a: 'Download the disk image, open it and drag VeloDive to Applications. It’s signed and notarized by Apple. The setup window walks you through the rest.' },
   { value: 'voice', q: 'Does it send my voice anywhere?', a: 'No. Speech becomes text on your Mac. Your words and your screen stay there unless you pick an online brain.' },
   { value: 'internet', q: 'Do I need the internet?', a: 'Only to download the models, or if you pick your ChatGPT plan or an API key.' },
