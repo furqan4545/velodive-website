@@ -1,7 +1,7 @@
 import { createStore } from './store'
 import { track } from './analytics'
 
-/** VeloDive's real Caramel-2 voice, pre-recorded from the app's own voice server. */
+/** VeloDive's real Kokoro voice, pre-recorded with the app's own voice code (velodive-cli speak). */
 export type VoiceName = 'female' | 'male'
 export type LineKey =
   | 'on-it' | 'okay-boss' | 'got-it' | 'sure-thing' | 'let-me-check' | 'tokyo' | 'send-maya' | 'sent'

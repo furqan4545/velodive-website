@@ -7,7 +7,7 @@ Key facts:
 - Speech becomes text on the Mac (about 40 ms for a 5 second sentence on an M5 Pro). It says "On it" in about 0.1 s.
 - Works in the background through macOS accessibility, so your pointer and keyboard stay yours.
 - Asks before risky steps (send, delete, buy, post, Terminal commands) while "Ask Before Risky Actions" is on, the default. Esc twice or "stop" stops it.
-- Talks back with the Caramel-2 voice, made on the Mac.
+- Talks back with the Kokoro voice, made on the Mac.
 - Download (always the newest signed, notarized release): https://github.com/furqan4545/VeloDive/releases/latest/download/VeloDive.dmg . Developers can also build it from the source with scripts/build.sh.
 
 Links:

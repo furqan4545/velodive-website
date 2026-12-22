@@ -22,10 +22,10 @@ const PROJECT: [string, string][] = [
 ]
 const CREDITS: [string, string, string][] = [
   ['transcribe.cpp', 'https://github.com/handy-computer/transcribe.cpp', 'hears you'],
-  ['llama.cpp', 'https://github.com/ggml-org/llama.cpp', 'runs the brain'],
+  ['llama.cpp', 'https://github.com/ggml-org/llama.cpp', 'runs the brain and the voice'],
   ['ggml', 'https://github.com/ggml-org/ggml', 'runs the speech models'],
   ['sherpa-onnx', 'https://github.com/k2-fsa/sherpa-onnx', 'knows your voice'],
-  ['Caramel-2', 'https://github.com/naklecha/caramel-2', 'the voice'],
+  ['Kokoro', 'https://huggingface.co/hexgrad/Kokoro-82M', 'the voice'],
   ['Freefall', 'https://github.com/walidboulanouar/freefall', 'showed the way'],
 ]
 

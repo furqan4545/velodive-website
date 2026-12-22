@@ -23,7 +23,7 @@ const NEEDS: { id: Need | 'mac'; label: string; value: string; note?: string }[]
   { id: 'mac', label: 'Mac', value: 'macOS 10.15 or later, on Apple silicon or Intel' },
   { id: 'permissions', label: 'Permissions', value: 'Microphone, Accessibility and Screen Recording' },
   { id: 'speech', label: 'Speech model', value: 'Parakeet Small, 90 MB' },
-  { id: 'voice', label: 'Voice', value: 'Caramel-2, 2.4 GB, needs Apple silicon' },
+  { id: 'voice', label: 'Voice', value: 'Kokoro, 290 MB, needs Apple silicon' },
   {
     id: 'brain',
     label: 'Brain on this Mac',

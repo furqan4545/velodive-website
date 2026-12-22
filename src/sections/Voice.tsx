@@ -202,7 +202,7 @@ export function Voice() {
                   “{words(speaking)}”
                 </motion.span>
               ) : (
-                <span className="font-medium text-ink-2">Caramel-2, {voice} voice</span>
+                <span className="font-medium text-ink-2">Kokoro, {voice} voice</span>
               )}
             </p>
 
@@ -258,7 +258,7 @@ export function Voice() {
             })}
           </ol>
           <p className="mt-8 text-[16px] leading-relaxed text-ink">
-            The voice is Caramel-2. It’s made on your Mac and needs Apple silicon. Pick female or male, or turn spoken replies off.
+            The voice is Kokoro. It’s made on your Mac and needs Apple silicon. Pick female or male, or turn spoken replies off.
           </p>
         </div>
       </div>

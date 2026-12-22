@@ -10,7 +10,7 @@ related_targets: []
 Scope: the one-page marketing site for VeloDive, the free open-source voice agent for macOS. Visitor mode: Persuade.
 Audience and job: Mac owners arriving from Instagram reels, GitHub and search; they must understand in seconds that they can talk to their Mac and it does the work on their own machine, then go get it.
 Action: "Get VeloDive on GitHub" (no packaged download yet; user decision 21 Dec 2026).
-Proof on hand: the app's real GIF recordings and screenshots (docs/media), its real Caramel-2 voice lines (rendered from the app's voice server), README facts. No testimonials, counts or press exist.
+Proof on hand: the app's real GIF recordings and screenshots (docs/media), its real Kokoro voice lines (made with the app's voice code), README facts. No testimonials, counts or press exist.
 Constraints: the user's palette (sky #72B5EC, ice #94C2DE, snow #FBF9FB, frost #F7F6F3, dusk #BDB6D3), the user's Liquid Glass UI kit installed verbatim, Apple design language, inspiration heyclicky.com / tangerineformac.com / yummyorange.com, highly interactive, plain words.
 
 ## Direction contract

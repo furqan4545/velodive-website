@@ -7,7 +7,7 @@ export const RELEASES = 'https://github.com/furqan4545/VeloDive/releases/latest'
 export const REPO = 'https://github.com/furqan4545/VeloDive'
 
 // What the site shows before GitHub answers (or if it can't): the release that was live when the site was built.
-export const release = createStore({ version: '1.0.8', sizeMB: 12, notes: 'https://github.com/furqan4545/VeloDive/releases/tag/v1.0.8', stars: 0 })
+export const release = createStore({ version: '1.0.13', sizeMB: 13, notes: 'https://github.com/furqan4545/VeloDive/releases/tag/v1.0.13', stars: 0 })
 
 let asked = false
 

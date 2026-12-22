@@ -12,5 +12,5 @@ npm run build    # → dist/
 
 - `src/sections/` one file per section of the page; `src/sections/Hero.tsx` is the talking desktop demo.
 - `src/demo/` the hero's scripted requests and mock Mac apps.
-- `public/media/` recordings and screenshots of the real app; `public/voice/` VeloDive's real Caramel-2 voice lines.
+- `public/media/` recordings and screenshots of the real app; `public/voice/` VeloDive's real Kokoro voice lines.
 - `?s=SectionName` renders one section alone (development only).
