@@ -55,7 +55,8 @@ function ensure() {
 }
 
 function load(key: LineKey, voice: VoiceName) {
-  const url = `/voice/${key}-${voice}.m4a`
+  // Browsers keep a sample for a week: change v whenever the files change (2 = Kokoro).
+  const url = `/voice/${key}-${voice}.m4a?v=2`
   if (!cache.has(url)) {
     const c = ensure()
     cache.set(url, fetch(url).then((r) => r.arrayBuffer()).then((b) => c.decodeAudioData(b)))
