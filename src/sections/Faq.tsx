@@ -22,7 +22,7 @@ const LEFT: QA[] = [
   },
   { value: 'skydive', q: 'How is it different from OpenAI Skydive?', a: 'It’s free, it’s open source, and you can run local models in it. The more capable your model, the more capable VeloDive is.' },
   { value: 'install', q: 'How do I install it?', a: 'Download the disk image, open it and drag VeloDive to Applications. It’s signed and notarized by Apple. The setup window walks you through the rest.' },
-  { value: 'voice', q: 'Does it send my voice anywhere?', a: 'No. Speech becomes text on your Mac. Your words and your screen stay there unless you pick an online brain.' },
+  { value: 'voice', q: 'Does it send my voice anywhere?', a: 'No. Speech becomes text on your Mac. Your words, your screen and your files stay there unless you pick an online brain.' },
   { value: 'internet', q: 'Do I need the internet?', a: 'Only to download the models, or if you pick your ChatGPT plan or an API key.' },
   {
     value: 'macs',
@@ -40,7 +40,7 @@ const RIGHT: QA[] = [
   {
     value: 'risky',
     q: 'Will it delete or send things by itself?',
-    a: 'Not while Ask Before Risky Actions is on, and it’s on from the start. It asks before sending, deleting, buying, posting or running a Terminal command. No answer in 15 seconds counts as no.',
+    a: 'Not while Ask Before Risky Actions is on, and it’s on from the start. It asks before sending, deleting, buying, posting or running a Terminal command. No answer in 15 seconds counts as no. When a request uses what one of your files says, it asks even with that setting off.',
   },
   {
     value: 'stop',
@@ -50,6 +50,11 @@ const RIGHT: QA[] = [
         Press <Keycap k="Escape" label="esc" /> twice, say “stop”, or press Stop on the bar.
       </>
     ),
+  },
+  {
+    value: 'files',
+    q: 'Can it find and read my files?',
+    a: 'Yes. Say part of a name, when you made it or what’s written inside. It reads PDF, Word, Excel and scanned pages, and answers questions about them. The list of file names stays on your Mac. If you pick an online brain, the names and text of files it looks at go to that company.',
   },
   {
     value: 'type',
@@ -68,7 +73,7 @@ const RIGHT: QA[] = [
   {
     value: 'slow',
     q: 'Why is it slow sometimes?',
-    a: 'The brain does the thinking, and on your Mac each step can take 20 to 40 seconds. Simple commands like “open Safari” or “scroll down” run at once with no AI. A smaller model is faster.',
+    a: 'The brain does the thinking, and on your Mac each step can take 20 to 40 seconds. Simple commands like “open Safari” or “scroll down” run at once with no AI, and so does finding a file by its name. A smaller model is faster.',
   },
 ]
 

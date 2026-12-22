@@ -6,6 +6,7 @@ export type VoiceName = 'female' | 'male'
 export type LineKey =
   | 'on-it' | 'okay-boss' | 'got-it' | 'sure-thing' | 'let-me-check' | 'tokyo' | 'send-maya' | 'sent'
   | 'taxes' | 'apple' | 'stronger-ask' | 'stronger-play' | 'stopped' | 'hello'
+  | 'file-due' | 'file-which' | 'file-mean' | 'file-from' | 'file-for'
 
 export const LINES: Record<LineKey, string> = {
   'on-it': 'On it.',
@@ -21,6 +22,11 @@ export const LINES: Record<LineKey, string> = {
   'stronger-ask': 'Did you mean Stronger by Kanye West?',
   'stronger-play': 'Playing Stronger by Kanye West.',
   stopped: 'Stopped.',
+  'file-due': '$45.80 is due on January 6.',
+  'file-which': 'Which one do you mean?',
+  'file-mean': 'Did you mean Garage Contract 2026?',
+  'file-from': 'It’s from Bluebird Studio in Lisbon.',
+  'file-for': 'It’s for the Team plan in December.',
   hello: "Hi, I'm VeloDive. Hold the keys, tell me what you need, and I'll do it on your Mac.",
 }
 

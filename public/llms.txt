@@ -6,6 +6,7 @@ Key facts:
 - One native Swift app for macOS 10.15 or later, Apple silicon and Intel. The local AI wants Apple silicon with 32 GB or more of memory.
 - Speech becomes text on the Mac (about 40 ms for a 5 second sentence on an M5 Pro). It says "On it" in about 0.1 s.
 - Works in the background through macOS accessibility, so your pointer and keyboard stay yours.
+- Finds any file on the Mac by part of its name, its kind, its folder, any time ("last month", "in November") or what is written inside: 2 to 25 ms over 284,000 file names on an M5 Pro, with no AI for a plain name. Close names are offered as buttons. Reads PDF, Word, Excel, text files and scans, and answers questions about them.
 - Asks before risky steps (send, delete, buy, post, Terminal commands) while "Ask Before Risky Actions" is on, the default. Esc twice or "stop" stops it.
 - Talks back with the Kokoro voice, made on the Mac.
 - Download (always the newest signed, notarized release): https://github.com/furqan4545/VeloDive/releases/latest/download/VeloDive.dmg . Developers can also build it from the source with scripts/build.sh.

@@ -1,4 +1,5 @@
 import { HowItRuns } from '@/sections/HowItRuns'
+import { Files } from '@/sections/Files'
 import { SeesScreen } from '@/sections/SeesScreen'
 import { Background } from '@/sections/Background'
 import { Asks } from '@/sections/Asks'
@@ -11,7 +12,7 @@ import { Faq } from '@/sections/Faq'
 import { Footer } from '@/sections/Footer'
 
 /** Development only: /?s=Name renders one section alone (used while building sections in parallel). */
-const ALL = { HowItRuns, SeesScreen, Background, Asks, Voice, Private, Setup, Compare, GetIt, Faq, Footer }
+const ALL = { HowItRuns, Files, SeesScreen, Background, Asks, Voice, Private, Setup, Compare, GetIt, Faq, Footer }
 
 export function Preview() {
   const names = (new URLSearchParams(location.search).get('s') || '').split(',')

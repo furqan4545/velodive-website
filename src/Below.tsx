@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { HowItRuns } from '@/sections/HowItRuns'
+import { Files } from '@/sections/Files'
 import { SeesScreen } from '@/sections/SeesScreen'
 import { Background } from '@/sections/Background'
 import { Asks } from '@/sections/Asks'
@@ -29,6 +30,7 @@ export function Sections() {
   return (
     <>
       <HowItRuns />
+      <Files />
       <SeesScreen />
       <Background />
       <Asks />

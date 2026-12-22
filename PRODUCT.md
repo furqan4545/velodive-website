@@ -16,7 +16,7 @@ Mac owners who want their computer to do things when they say them: people who w
 
 ## Product Purpose
 
-VeloDive is a free, open-source (MIT) macOS app. You hold fn + Control, say what you want, let go, and a voice AI agent sees the screen and uses the Mac for you: it clicks, types, scrolls, draws, runs safe terminal commands, then says what it did. The website explains it in seconds, lets visitors feel it working through live demos, and sends them to get it.
+VeloDive is a free, open-source (MIT) macOS app. You hold fn + Control, say what you want, let go, and a voice AI agent sees the screen and uses the Mac for you: it clicks, types, scrolls, draws, finds and reads files, runs safe terminal commands, then says what it did. The website explains it in seconds, lets visitors feel it working through live demos, and sends them to get it.
 
 ## Positioning
 
