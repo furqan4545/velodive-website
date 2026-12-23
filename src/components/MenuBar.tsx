@@ -14,6 +14,7 @@ const LINKS = [
   ['Privacy', '#private'],
   ['Setup', '#setup'],
   ['Questions', '#faq'],
+  ['Blog', '/blog'],
 ] as const
 
 function useClock() {

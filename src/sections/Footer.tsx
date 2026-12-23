@@ -14,6 +14,14 @@ const PRODUCT: [string, string][] = [
   ['Setup', '#setup'],
   ['Questions', '#faq'],
 ]
+const GUIDES: [string, string][] = [
+  ['Skydive alternatives', '/blog/openai-skydive-alternatives'],
+  ['Is Skydive free?', '/blog/is-chatgpt-skydive-free'],
+  ['VeloDive vs Skydive', '/blog/velodive-vs-openai-skydive'],
+  ['Control a Mac by voice', '/blog/control-mac-with-voice'],
+  ['Tidy files with AI', '/blog/organize-files-on-mac-with-ai'],
+  ['All posts', '/blog'],
+]
 const PROJECT: [string, string][] = [
   ['GitHub repo', GITHUB],
   ['README', `${GITHUB}#readme`],
@@ -224,8 +232,8 @@ export function Footer() {
   return (
     <footer className="bg-snow pb-10 pt-20 sm:pt-24">
       <div className="wrap">
-        <nav aria-label="More about VeloDive" className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
-          <div className="col-span-2 md:col-span-1">
+        <nav aria-label="More about VeloDive" className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-[minmax(0,1.2fr)_repeat(4,minmax(0,1fr))]">
+          <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <a href="#top" className="press inline-flex min-h-11 items-center gap-2.5" aria-label="VeloDive, back to the top">
               <Mark className="h-7 w-auto" />
               <span className="font-display text-[19px] font-semibold tracking-[-0.02em] text-ink [font-stretch:110%]">VeloDive</span>
@@ -234,6 +242,15 @@ export function Footer() {
           </div>
           <Column title="Product">
             {PRODUCT.map(([label, href]) => (
+              <li key={href}>
+                <a className={LINK} href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </Column>
+          <Column title="Guides">
+            {GUIDES.map(([label, href]) => (
               <li key={href}>
                 <a className={LINK} href={href}>
                   {label}
