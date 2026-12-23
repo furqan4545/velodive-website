@@ -27,7 +27,7 @@ const NEEDS: { id: Need | 'mac'; label: string; value: string; note?: string }[]
   {
     id: 'brain',
     label: 'Brain on this Mac',
-    value: 'Apple silicon with 32 GB+ memory, and 19.2 GB of disk',
+    value: 'Apple silicon with 32 GB+ memory, and 19.3 GB of disk',
     note: 'Or use your ChatGPT plan or your own API key.',
   },
 ]

@@ -498,7 +498,7 @@ function Status({ mode, provider }: { mode: Mode; provider: Provider }) {
   const lines: Record<Mode, [ReactNode, ReactNode]> = {
     mac: [
       <>Muse Glimmer 1.5, or a model you already have in Ollama, LM Studio or Jan, thinks on your Mac. Nothing leaves your Mac.</>,
-      <>Muse Glimmer is a separate 19.2 GB download and wants Apple silicon with 32 GB of memory.</>,
+      <>Muse Glimmer is a separate 19.3 GB download and wants Apple silicon with 32 GB of memory.</>,
     ],
     plan: [
       <>Your words and a picture of the screen go to ChatGPT, on the plan you already have. No key needed.</>,

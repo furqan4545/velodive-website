@@ -23,7 +23,7 @@ const STEPS: Line[] = [
   { cmd: 'scripts/build.sh' },
   { note: '# 3. Open the app' },
   { cmd: 'open build/VeloDive.app' },
-  { note: '# 4. Optional: the brain on your Mac (19.2 GB)' },
+  { note: '# 4. Optional: the brain on your Mac (19.3 GB)' },
   { cmd: 'scripts/glimmer/build-llama.sh && scripts/glimmer/download.sh' },
 ]
 // Step 1 opens Apple’s installer and returns at once, so the copy button skips it: run it first.
@@ -446,7 +446,7 @@ export function GetIt() {
             <StarButton where="get section" size={narrow ? 'md' : 'lg'} />
           </div>
           <p className="mt-4 max-w-[30em] text-[14px] leading-relaxed text-ink-2">
-            Open the disk image and drag VeloDive to Applications. Signed and notarized by Apple. The brain on your Mac is a separate 19.2 GB download, or use your ChatGPT plan or a key.
+            Open the disk image and drag VeloDive to Applications. Signed and notarized by Apple. The brain on your Mac is a separate 19.3 GB download, or use your ChatGPT plan or a key.
           </p>
         </div>
         <Terminal narrow={narrow} onDone={() => setTyped(true)} />
